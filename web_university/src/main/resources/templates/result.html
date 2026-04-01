@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${title}">Результат запроса</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0;
+               padding: 2rem; background: #1a1b26; color: #c0caf5; }
+        a     { color: #7aa2f7; }
+        h1    { color: #7aa2f7; font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem;
+                background: #24283b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: .6rem 1rem; text-align: left; border-bottom: 1px solid #3b4261; }
+        th    { background: #3b4261; color: #bb9af7; font-weight: 600; }
+        tr:hover td { background: #2a2e3f; }
+        .back  { margin-bottom: 1rem; }
+        .empty { color: #565f89; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="back"><a href="javascript:history.back()">← Назад</a></div>
+
+    <h1 th:text="${title}">Результат</h1>
+
+    <th:block th:if="${tableRows.isEmpty()}">
+        <p class="empty">Записей не найдено.</p>
+    </th:block>
+
+    <table th:if="${!tableRows.isEmpty()}">
+        <thead>
+            <tr>
+                <th th:each="col : ${columns}" th:text="${col}">Колонка</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="row : ${tableRows}">
+                <td th:each="val : ${row}" th:text="${val != null ? val : '—'}">—</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>ЛР 2 — Выборка и обработка данных</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0;
+               padding: 2rem; background: #1a1b26; color: #c0caf5; }
+        a    { color: #7aa2f7; }
+        h1   { color: #7aa2f7; }
+        h2   { color: #bb9af7; font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+        ul   { list-style: none; padding: 0; margin: 0; }
+        li   { margin: .4rem 0; }
+        li a { display: inline-block; padding: .4rem .8rem; background: #24283b;
+               border-radius: 6px; border: 1px solid #3b4261; }
+        li a:hover { border-color: #7aa2f7; }
+    </style>
+</head>
+<body>
+    <p><a href="/">← На главную</a></p>
+    <h1>ЛР 2. Выборка и обработка данных</h1>
+    <p>Выберите запрос для просмотра результата.</p>
+
+    <h2>Задание 1: Простые запросы SELECT</h2>
+    <ul>
+        <li><a href="/query?id=lr2_all_students&amp;title=SELECT * FROM students">Все студенты (SELECT *)</a></li>
+        <li><a href="/query?id=lr2_columns_aliases&amp;title=Столбцы с алиасами">Конкретные столбцы с алиасами (Имя, Фамилия, Email)</a></li>
+    </ul>
+
+    <h2>Задание 2: Условия WHERE</h2>
+    <ul>
+        <li><a href="/query?id=lr2_where_name&amp;title=WHERE first_name = Иван">По имени (first_name = 'Иван')</a></li>
+        <li><a href="/query?id=lr2_where_enrollment&amp;title=WHERE enrollment_date > 2023-01-01">По дате зачисления</a></li>
+        <li><a href="/query?id=lr2_where_between&amp;title=BETWEEN (год рождения 2000-2001)">BETWEEN (год рождения 2000–2001)</a></li>
+        <li><a href="/query?id=lr2_where_in&amp;title=IN (Иван, Мария)">IN ('Иван', 'Мария')</a></li>
+        <li><a href="/query?id=lr2_where_like&amp;title=LIKE И%">LIKE 'И%'</a></li>
+    </ul>
+
+    <h2>Задание 3–4: Сортировка и LIMIT/OFFSET</h2>
+    <ul>
+        <li><a href="/query?id=lr2_order_lastname&amp;title=ORDER BY last_name">ORDER BY last_name</a></li>
+        <li><a href="/query?id=lr2_order_enrollment_desc&amp;title=ORDER BY enrollment_date DESC">ORDER BY enrollment_date DESC</a></li>
+        <li><a href="/query?id=lr2_limit_offset&amp;title=LIMIT 2 OFFSET 2">LIMIT 2 OFFSET 2</a></li>
+    </ul>
+
+    <h2>Задание 5: Агрегатные функции</h2>
+    <ul>
+        <li><a href="/query?id=lr2_count&amp;title=COUNT(*) — всего студентов">COUNT(*) — всего студентов</a></li>
+        <li><a href="/query?id=lr2_avg_grade&amp;title=AVG(grade) — средний балл">AVG(grade) — средний балл</a></li>
+        <li><a href="/query?id=lr2_min_max_grade&amp;title=MIN и MAX балл">MIN и MAX балл</a></li>
+    </ul>
+
+    <h2>Задание 6: GROUP BY и HAVING</h2>
+    <ul>
+        <li><a href="/query?id=lr2_group_by&amp;title=Количество студентов по курсу (GROUP BY)">Количество студентов по курсу (GROUP BY)</a></li>
+        <li><a href="/query?id=lr2_having&amp;title=Курсы с более чем одним студентом (HAVING)">Курсы с более чем одним студентом (HAVING)</a></li>
+    </ul>
+
+    <h2>Задание 7: JOIN и подзапросы</h2>
+    <ul>
+        <li><a href="/query?id=lr2_inner_join&amp;title=INNER JOIN — студенты и курсы">INNER JOIN — студенты и курсы</a></li>
+        <li><a href="/query?id=lr2_left_join&amp;title=LEFT JOIN — все студенты и курсы">LEFT JOIN — все студенты и курсы</a></li>
+        <li><a href="/query?id=lr2_subquery&amp;title=Подзапрос: студенты на курсе Базы данных">Подзапрос: студенты на курсе «Базы данных»</a></li>
+    </ul>
+</body>
+</html>

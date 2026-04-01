@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>ЛР 3 — Сложные запросы и представления</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0;
+               padding: 2rem; background: #1a1b26; color: #c0caf5; }
+        a    { color: #7aa2f7; }
+        h1   { color: #7aa2f7; }
+        h2   { color: #bb9af7; font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+        ul   { list-style: none; padding: 0; margin: 0; }
+        li   { margin: .4rem 0; }
+        li a { display: inline-block; padding: .4rem .8rem; background: #24283b;
+               border-radius: 6px; border: 1px solid #3b4261; }
+        li a:hover { border-color: #7aa2f7; }
+    </style>
+</head>
+<body>
+    <p><a href="/">← На главную</a></p>
+    <h1>ЛР 3. Сложные запросы и представления</h1>
+    <p>Выберите запрос для просмотра результата.</p>
+
+    <h2>Задание 1: Сложные запросы с JOIN</h2>
+    <ul>
+        <li><a href="/query?id=lr3_complex_join&amp;title=Студенты, курсы и преподаватели">Студенты, курсы и преподаватели (три таблицы + LEFT JOIN teachers)</a></li>
+    </ul>
+
+    <h2>Задание 2: Подзапросы</h2>
+    <ul>
+        <li><a href="/query?id=lr3_scalar_subquery&amp;title=Скалярный подзапрос — средний балл">Скалярный подзапрос: средний балл каждого студента</a></li>
+        <li><a href="/query?id=lr3_subquery_having&amp;title=HAVING с подзапросом">Студенты со средним баллом выше общего среднего</a></li>
+        <li><a href="/query?id=lr3_exists&amp;title=EXISTS">Студенты, записанные хотя бы на один курс (EXISTS)</a></li>
+    </ul>
+
+    <h2>Задание 3: Представления (VIEW)</h2>
+    <ul>
+        <li><a href="/query?id=lr3_view_courses&amp;title=student_courses_view">Представление student_courses_view</a></li>
+        <li><a href="/query?id=lr3_view_statistics&amp;title=student_statistics">Представление student_statistics (средний/мин/макс балл)</a></li>
+    </ul>
+</body>
+</html>

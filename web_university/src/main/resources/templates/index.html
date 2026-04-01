@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Базы данных — Университет</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0;
+               padding: 2rem; background: #1a1b26; color: #c0caf5; min-height: 100vh; }
+        h1 { color: #7aa2f7; font-weight: 600; }
+        p  { color: #a9b1d6; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                 gap: 1.5rem; margin-top: 2rem; }
+        a { text-decoration: none; color: inherit; display: block; padding: 1.5rem;
+            background: #24283b; border-radius: 12px; border: 1px solid #3b4261;
+            transition: border-color .2s, transform .2s; }
+        a:hover { border-color: #7aa2f7; transform: translateY(-2px); }
+        .card h2 { margin: 0 0 .5rem; color: #bb9af7; font-size: 1.25rem; }
+        .card p  { margin: 0; color: #a9b1d6; font-size: .95rem; }
+    </style>
+</head>
+<body>
+    <h1>Лабораторные работы — Базы данных</h1>
+    <p>Веб-интерфейс для просмотра результатов запросов ЛР 2 и ЛР 3 (PostgreSQL, база university).</p>
+
+    <div class="cards">
+        <a href="/lr2" class="card">
+            <h2>ЛР 2</h2>
+            <p>Выборка и обработка данных: SELECT, WHERE, ORDER BY, агрегаты, GROUP BY, JOIN, подзапросы.</p>
+        </a>
+        <a href="/lr3" class="card">
+            <h2>ЛР 3</h2>
+            <p>Сложные запросы и представления: множественные JOIN, подзапросы, VIEW, транзакции.</p>
+        </a>
+        <a href="/olap" class="card">
+            <h2>OLAP-куб</h2>
+            <p>Куб «Успеваемость»: измерения Курс, Студент, Год; Roll-up, срез, таблица Курс×Студент.</p>
+        </a>
+    </div>
+</body>
+</html>
